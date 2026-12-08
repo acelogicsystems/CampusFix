@@ -345,7 +345,7 @@ router.get('/:id', protect, async (req, res) => {
             filters.reportedBy = req.user._id;
         }
 
-        const issue = await Issue.findOne(filters);
+        const issue = await Issue.findOne(filters).populate('reportedBy', 'name email');
 
         if (!issue) {
             return res.status(404).json({
@@ -358,9 +358,10 @@ router.get('/:id', protect, async (req, res) => {
             data: issue
         });
     } catch (error) {
+        console.error('GET SINGLE ISSUE ERROR:', error);
         res.status(400).json({
             success: false,
-            message: 'Invalid issue ID'
+            message: error.message
         });
     }
 });

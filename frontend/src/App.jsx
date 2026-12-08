@@ -26,6 +26,18 @@ function Dashboard() {
   );
 }
 
+function AdminLayout() {
+  return (
+    <div className='app-layout'>
+      <Sidebar/>
+
+      <main className='main-content'>
+        <AdminDashboard/>
+      </main>
+    </div>
+  )
+}
+
 function App() {
   return (
     <Routes>
@@ -55,7 +67,7 @@ function App() {
       } />
       <Route path='/admin' element={
         <RoleRoute allowedRoles={['Admin']}>
-          <AdminDashboard/>
+          <AdminLayout/>
         </RoleRoute>
       }></Route>
     </Routes>

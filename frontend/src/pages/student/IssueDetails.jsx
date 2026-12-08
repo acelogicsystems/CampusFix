@@ -8,12 +8,16 @@ function IssueDetails() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
+   
+
     useEffect(() => {
         const fetchIssue = async () => {
             try {
                 const response = await getIssueById(id);
+                
 
                 if (response.success) {
+                    console.log('ISSUE BEING STORED')
                     setIssues(response.data);
                 } else {
                     setError('Unable to find this issue.')
@@ -80,6 +84,23 @@ function IssueDetails() {
             <div>
                 <span>Date Reported</span>
                 <strong>{new Date(issue.createdAt).toLocaleDateString()}</strong>
+            </div>
+        
+            <div className='reporter-section'>
+                <h3>Reporter Information</h3>
+
+                <div className='reporter-info'>
+                    <div>
+                        <span>Full Name</span>
+
+                    <strong>{issue.reportedBy?.name || 'unknown'}</strong>
+                    </div>
+
+                    <div>
+                        <span>Email Address</span>
+                        <strong>{issue.reportedBy?.email || 'Unavailable'}</strong>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

@@ -28,3 +28,11 @@ export const createIssue = async (issueData) => {
 
     return response.data;
 }
+
+//dediacted function for admin
+export const updateIssueStatus =  async (id, status) => {
+    const response = await API.patch(`/issues/${id}/status`, { status }
+
+    );
+    return response.data;
+} 
