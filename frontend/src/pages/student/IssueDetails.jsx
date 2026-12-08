@@ -1,14 +1,47 @@
-import {useState, useEffect } from 'react';
+import {useState, useEffect, useContext } from 'react';
 import { useParams, Link } from 'react-router-dom'; 
-import { getIssueById } from '../../services/issueService';
+import { getIssueById, updateIssueStatus, deleteIssue } from '../../services/issueService';
+import { AuthContext } from '../../context/AuthContext';
 
 function IssueDetails() {
     const {id} = useParams();
+    const { user } = useContext(AuthContext);
+    const isAdmin = user?.role === 'Admin'
     const [issue, setIssues] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
-   
+   const handleStatusChange = async (event) => {
+    const newStatus =  event.target.value;
+    try {
+        const response = await updateIssueStatus(id, newStatus);
+
+        if (response.success) {
+            setIssues(response.data);
+        }
+    } catch (error) {
+        console.error('Status update failed:', error);
+        setError('Unable to update issue status')
+    }
+   }
+
+   const handleDeleteIssue = async () => {
+    const confirmed = window.confirm('Are you sure you want to delete this issue? This action cannot be undone.');
+
+    if (!confirmed) return;
+
+    try {
+        const response = await deleteIssue(id);
+
+        if (response.success) {
+            alert('Issue deleted successfully.');
+            window.location.href = '/admin';
+        }
+    } catch (error) {
+        console.error('Issue delete failed:', error);
+        alert('Unable to delete this issue.');
+    }
+   };
 
     useEffect(() => {
         const fetchIssue = async () => {
@@ -85,7 +118,28 @@ function IssueDetails() {
                 <span>Date Reported</span>
                 <strong>{new Date(issue.createdAt).toLocaleDateString()}</strong>
             </div>
-        
+            {isAdmin && (
+                <div className='admin-status-control'>
+                    <label htmlFor='issues-status'>Update Status</label>
+
+                    <select id='issue-status'
+                        value={issue.status}
+                        onChange={handleStatusChange}>
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value='Resolved'>Resolved</option>
+                        </select>
+                </div>
+            )}
+
+            {isAdmin && (
+                <div className='admin-delete-control'>
+                    <button type='button'
+                    onClick={handleDeleteIssue}>
+                        Delete Issue
+                    </button>
+                </div>
+            )}
             <div className='reporter-section'>
                 <h3>Reporter Information</h3>
 

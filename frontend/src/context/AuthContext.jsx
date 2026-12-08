@@ -1,6 +1,7 @@
 import { createContext, useEffect, useState } from "react";
 import { getCurrentUser } from "../services/authService";
 
+
 // eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext();
 

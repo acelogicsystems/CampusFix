@@ -36,3 +36,9 @@ export const updateIssueStatus =  async (id, status) => {
     );
     return response.data;
 } 
+
+//delete function
+export const deleteIssue = async (id) => {
+    const response = await API.delete(`/issues/${id}`);
+    return response.data;
+}

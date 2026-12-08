@@ -1471,3 +1471,51 @@ reporter-info {
         grid-template-columns: 1fr;
     }
 }
+
+.admin-status-control {
+    margin-top: 24px;
+    padding: 20px;
+    background: #F5F3EC;
+    border: 1px solid #DCE5D9;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-status-contol label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #202B29;
+}
+
+.admin-status-control {
+    width: 100%;
+    max-width: 280px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fff;
+    color: #202B29;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.admin-delete-control {
+    margin-top: 16px;
+}
+
+.admin-delete-control button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #D77A58;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.admin-delete-control button:hover {
+    background: #B85D40;
+}
